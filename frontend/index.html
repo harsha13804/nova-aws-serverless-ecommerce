@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopNova — Everyday finds</title>
+
+<style>
+:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --ink: #202b3c;
+  --muted: #758196;
+  --brand: #3478c9;
+  --brand-d: #245da3;
+  --nav: #ffffff;
+  --line: #e1e8f0;
+  --ok: #26734d;
+  --okbg: #eaf5ed;
+  --warn: #a85416;
+  --warnbg: #fff4e5;
+  --shadow: 0 14px 34px #18385b12;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn {
+  background: var(--brand);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 18px;
+  font-weight: 700;
+  transition: transform .18s, background .18s, box-shadow .18s;
+}
+
+.btn:hover {
+  background: var(--brand-d);
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px #3478c933;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid #d8e1ed;
+}
+
+.btn.ghost:hover {
+  background: #edf3fa;
+}
+
+.btn.light {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn.block {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+input,
+select {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  color: var(--ink);
+}
+
+input:focus {
+  outline: 3px solid #3478c924;
+  border-color: var(--brand);
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.bar {
+  max-width: 1320px;
+  margin: auto;
+  min-height: 76px;
+  padding: 12px 30px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: -.7px;
+  cursor: pointer;
+}
+
+.nav {
+  display: flex;
+  gap: 5px;
+}
+
+.nav button {
+  background: none;
+  border: 0;
+  color: #716b64;
+  padding: 9px 13px;
+  border-radius: 999px;
+  font-weight: 650;
+}
+
+.nav button.active,
+.nav button:hover {
+  background: #eaf2fc;
+  color: var(--brand);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.search {
+  display: flex;
+  flex: 1;
+  min-width: 190px;
+  max-width: 350px;
+}
+
+.search input {
+  width: 100%;
+  border: 1px solid #e1e8f0;
+  background: #f4f7fb;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 10px 16px;
+}
+
+.search input::placeholder {
+  color: #918a82;
+}
+
+.acct {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+}
+
+.acct .email {
+  color: var(--muted);
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cartbtn {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -5px;
+  background: #3478c9;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 11px;
+  min-width: 19px;
+  height: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+/* MAIN */
+
+main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 30px 80px;
+}
+
+/* HERO SECTION */
+
+.hero {
+  min-height: 350px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #e5eef9;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  margin: 4px 0 46px;
+}
+
+.hero-copy {
+  padding: 52px 7%;
+  align-self: center;
+  z-index: 1;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 850;
+  color: var(--brand);
+}
+
+.hero h1 {
+  font-size: clamp(42px, 5vw, 66px);
+  letter-spacing: -3px;
+  line-height: .99;
+  margin: 13px 0 16px;
+}
+
+.hero-copy p {
+  color: #65758b;
+  max-width: 390px;
+  font-size: 16px;
+  margin: 0 0 24px;
+}
+
+.hero-cta {
+  border-radius: 10px;
+  padding: 13px 19px;
+}
+
+.hero-cta span {
+  margin-left: 12px;
+}
+
+.hero-art {
+  position: relative;
+  min-height: 350px;
+  background:
+    radial-gradient(circle at 57% 45%, #f8fbff 0 22%, transparent 22.5%),
+    linear-gradient(135deg, #c4d9f2, #8eafd8);
+  overflow: hidden;
+}
+
+.sun {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: #d5e5f8;
+  top: 52px;
+  left: calc(50% - 120px);
+}
+
+.hero-emoji {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px #18385b24;
+  font-size: 48px;
+  width: 100px;
+  height: 100px;
+  transform: rotate(-8deg);
+}
+
+.e1 {
+  top: 48px;
+  left: 23%;
+}
+
+.e2 {
+  top: 95px;
+  right: 17%;
+  transform: rotate(8deg);
+}
+
+.e3 {
+  bottom: 46px;
+  left: 32%;
+  transform: rotate(7deg);
+}
+
+.e4 {
+  bottom: 36px;
+  right: 20%;
+  transform: rotate(-8deg);
+}
+
+.hero-note {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+/* COLLECTION */
+
+.collection-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 17px;
+}
+
+.collection-head h2 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin: 5px 0 0;
+}
+
+.collection-head p {
+  color: var(--muted);
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.chips {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.chip {
+  border: 1px solid #dce5f0;
+  background: #fff;
+  border-radius: 999px;
+  padding: 9px 17px;
+  font-weight: 650;
+  color: #65758b;
+  text-transform: capitalize;
+  transition: .18s;
+}
+
+.chip:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.chip.active {
+  background: #263c59;
+  border-color: #263c59;
+  color: #fff;
+}
+
+/* PRODUCT GRID */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #e1e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow .2s, transform .2s;
+}
+
+.card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+}
+
+.tile {
+  height: 175px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 62px;
+}
+
+.t-electronics {
+  background: linear-gradient(135deg, #dceafa, #b9d1f0);
+}
+
+.t-fashion {
+  background: linear-gradient(135deg, #e2eafa, #c5d5f2);
+}
+
+.t-home {
+  background: linear-gradient(135deg, #e5effb, #c6dbf3);
+}
+
+.t-sports {
+  background: linear-gradient(135deg, #dcecf5, #b9d9ed);
+}
+
+.info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.cat {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: var(--brand);
+  font-weight: 800;
+}
+
+.name {
+  font-weight: 750;
+  font-size: 17px;
+  letter-spacing: -.2px;
+}
+
+.desc {
+  color: var(--muted);
+  font-size: 13px;
+  flex: 1;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 13px;
+  gap: 10px;
+}
+
+.price {
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: -.5px;
+}
+
+.row .btn {
+  border-radius: 9px;
+  padding: 10px 14px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 58px 10px;
+}
+
+/* CART DRAWER */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #17263ca8;
+  z-index: 30;
+  backdrop-filter: blur(3px);
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(430px, 100%);
+  background: var(--card);
+  z-index: 31;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -12px 0 40px #0003;
+}
+
+.drawer header {
+  position: static;
+  background: #fff;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding: 19px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: none;
+}
+
+.x {
+  background: none;
+  border: 0;
+  font-size: 25px;
+  color: var(--muted);
+}
+
+.items {
+  flex: 1;
+  overflow: auto;
+  padding: 8px 22px;
+}
+
+.item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.item .em {
+  font-size: 32px;
+}
+
+.item .meta {
+  flex: 1;
+}
+
+.item .meta b {
+  display: block;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.qty button {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-weight: 700;
+}
+
+.foot {
+  border-top: 1px solid var(--line);
+  padding: 20px 22px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+/* ORDERS */
+
+.order {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 19px;
+  margin-bottom: 14px;
+  box-shadow: none;
+}
+
+.order .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.status {
+  background: var(--okbg);
+  color: var(--ok);
+  font-size: 12px;
+  font-weight: 750;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.date {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1px dashed var(--line);
+  font-size: 14px;
+}
+
+.order .sum {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-weight: 850;
+}
+
+/* LOGIN / MODAL */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal .box {
+  position: relative;
+  z-index: 41;
+  pointer-events: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 28px;
+  width: min(410px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  box-shadow: 0 24px 70px #18385b33;
+}
+
+.modal h3 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -.5px;
+}
+
+.modal .sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: -7px;
+}
+
+.err {
+  color: #b42318;
+  font-size: 13px;
+  min-height: 16px;
+}
+
+.linkbtn {
+  background: none;
+  border: 0;
+  color: var(--brand);
+  font-weight: 700;
+  padding: 2px;
+}
+
+/* TOAST NOTIFICATIONS */
+
+#toasts {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.toast {
+  background: #263c59;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  box-shadow: 0 7px 25px #0003;
+}
+
+.toast.ok {
+  background: var(--ok);
+}
+
+.toast.bad {
+  background: #b42318;
+}
+
+/* TABLET RESPONSIVE */
+
+@media(max-width:760px) {
+  .bar {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    margin-bottom: 32px;
+  }
+
+  .hero-copy {
+    padding: 38px 26px 25px;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+
+  .hero-art {
+    min-height: 240px;
+  }
+
+  .sun {
+    width: 180px;
+    height: 180px;
+    top: 30px;
+    left: calc(50% - 90px);
+  }
+
+  .hero-emoji {
+    width: 72px;
+    height: 72px;
+    font-size: 36px;
+  }
+
+  .e1 {
+    top: 24px;
+  }
+
+  .e2 {
+    top: 55px;
+  }
+
+  .e3 {
+    bottom: 25px;
+  }
+
+  .e4 {
+    bottom: 18px;
+  }
+
+  .collection-head {
+    align-items: start;
+    gap: 12px;
+    flex-direction: column;
+  }
+
+  .collection-head p {
+    margin: 0;
+  }
+
+  main {
+    padding: 20px 16px 55px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+  }
+
+  .tile {
+    height: 155px;
+  }
+
+  .search {
+    order: 5;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .acct {
+    margin-left: auto;
+  }
+
+  .acct .email {
+    display: none;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:480px) {
+  .bar {
+    padding: 10px 13px;
+  }
+
+  .nav {
+    order: 4;
+    width: 100%;
+  }
+
+  .nav button {
+    padding: 7px 11px;
+  }
+
+  main {
+    padding: 23px 13px 44px;
+  }
+
+  .hero {
+    border-radius: 18px;
+  }
+
+  .hero-copy {
+    padding: 32px 22px 22px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+    letter-spacing: -2px;
+  }
+
+  .hero-art {
+    min-height: 210px;
+  }
+
+  .collection-head h2 {
+    font-size: 26px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .tile {
+    height: 118px;
+    font-size: 48px;
+  }
+
+  .info {
+    padding: 12px;
+  }
+
+  .name {
+    font-size: 15px;
+  }
+
+  .desc {
+    font-size: 12px;
+  }
+
+  .row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .row .btn {
+    width: 100%;
+    padding: 9px 10px;
+  }
+
+  .price {
+    font-size: 18px;
+  }
+
+  .hero-emoji {
+    width: 65px;
+    height: 65px;
+    font-size: 32px;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand" onclick="show('shop')">🛒 ShopNova</div>
+    <div class="nav">
+      <button id="nav-shop" class="active" onclick="show('shop')">Shop</button>
+      <button id="nav-orders" class="hidden" onclick="show('orders')">My orders</button>
+    </div>
+    <div class="search"><input id="q" placeholder="Search products…" onkeydown="if(event.key==='Enter')loadProducts()"></div>
+    <div class="spacer"></div>
+    <div class="acct">
+      <span id="email" class="email hidden"></span>
+      <button id="loginBtn" class="btn ghost">Log in</button>
+      <button id="logoutBtn" class="btn ghost hidden">Log out</button>
+      <button class="btn cartbtn" onclick="openCart()">Cart <span id="badge" class="badge hidden">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="view-shop">
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow">THE EVERYDAY EDIT</span><h1>Good things<br>for everyday.</h1><p>Useful, well-loved finds for work, home, and everything in between.</p><button class="btn hero-cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore the collection <span aria-hidden="true">↓</span></button></div>
+      <div class="hero-art" aria-label="A curated selection of everyday products"><div class="sun"></div><div class="hero-note">A little something<br>for your daily rhythm</div><div class="hero-emoji e1">🎧</div><div class="hero-emoji e2">☕</div><div class="hero-emoji e3">👟</div><div class="hero-emoji e4">💡</div></div>
+    </section>
+    <div class="collection-head"><div><span class="eyebrow">SHOP THE PICKS</span><h2>Find your favorite</h2></div><p>Thoughtful picks for everyday living.</p></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="products"></div>
+  </section>
+  <section id="view-orders" class="hidden">
+    <h2>My orders</h2>
+    <div id="orders"></div>
+  </section>
+</main>
+
+<!-- cart drawer -->
+<div id="cartOverlay" class="overlay hidden" onclick="closeCart()"></div>
+<aside id="drawer" class="drawer hidden">
+  <header><span>Your cart</span><button class="x" onclick="closeCart()">×</button></header>
+  <div class="items" id="cartItems"></div>
+  <div class="foot">
+    <div class="total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    <button id="checkoutBtn" class="btn block" onclick="checkout()">Checkout</button>
+  </div>
+</aside>
+
+<!-- auth modal -->
+<div id="authModal" class="modal hidden">
+  <div class="overlay" onclick="closeAuth()"></div>
+  <div class="box">
+    <h3 id="authTitle">Log in</h3>
+    <div class="sub" id="authSub">Welcome back to ShopNova.</div>
+    <input id="aEmail" type="email" placeholder="Email" autocomplete="email">
+    <input id="aPw" type="password" placeholder="Password" autocomplete="current-password">
+    <input id="aCode" class="hidden" placeholder="6-digit code from your email" inputmode="numeric">
+    <div class="err" id="authErr"></div>
+    <button id="authBtn" class="btn block">Log in</button>
+    <div style="display:flex;justify-content:space-between">
+      <button id="authSwitch" class="linkbtn" type="button">Create an account</button>
+      <button id="resendBtn" class="linkbtn hidden" onclick="resendCode()">Resend code</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script src="config.js"></script>
+<script>
+/* ShopNova UI adapter for the existing NOVA AWS backend.
+   Uses the existing API contract: GET /products, GET/POST /cart, POST /orders. */
+const CFG = window.NOVA_CONFIG || {};
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = value => "₹" + Number(value || 0).toLocaleString("en-IN", {maximumFractionDigits: 2});
+let products = [], category = "", cart = [], user = null, authMode = "login", pendingEmail = "", pendingPassword = "";
+let toastTimer;
+
+function toast(message, type="") {
+  const node=document.createElement("div"); node.className="toast "+type; node.textContent=message;
+  $("toasts").appendChild(node); setTimeout(()=>node.remove(),4000);
+}
+function isConfigured(){return CFG.apiUrl && !CFG.apiUrl.startsWith("REPLACE") && CFG.userPoolId && !CFG.userPoolId.startsWith("REPLACE") && CFG.clientId && !CFG.clientId.startsWith("REPLACE") && CFG.region;}
+function token(){return sessionStorage.getItem("nova_id_token");}
+function cognito(target, body){
+  return fetch(`https://cognito-idp.${CFG.region}.amazonaws.com/`,{
+    method:"POST",headers:{"Content-Type":"application/x-amz-json-1.1","X-Amz-Target":"AWSCognitoIdentityProviderService."+target},body:JSON.stringify(body)
+  }).then(async response=>{const data=await response.json().catch(()=>({}));if(!response.ok){const error=new Error(data.message||data.__type||"Authentication failed");error.code=data.__type||"";throw error;}return data;});
+}
+async function api(path, options={}){
+  const headers={...(options.headers||{})}; if(token()) headers.Authorization="Bearer "+token();
+  const response=await fetch(CFG.apiUrl+path,{...options,headers});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok){if(response.status===401){logout(true);}throw new Error(data.message||`Request failed (${response.status})`);}
+  return data;
+}
+
+function categoryFor(product) {
+  return {
+    category: product.category || "electronics",
+    emoji: product.emoji || "📦"
+  };
+}
+
+
+function normaliseProduct(p) {
+  const meta = categoryFor(p);
+
+  return {
+    ...p,
+    product_id: p.productId,
+    name: p.name,
+    price: Number(p.price),
+    description: p.description || "A useful essential for everyday living.",
+    category: meta.category,
+    emoji: meta.emoji
+  };
+}
+
+/* Navigation and account */
+function show(view){
+  if(view==="orders"&&!user){openAuth("login");return;}
+  $("view-shop").classList.toggle("hidden",view!=="shop");
+  $("view-orders").classList.toggle("hidden",view!=="orders");
+  $("nav-shop").classList.toggle("active",view==="shop");
+  $("nav-orders").classList.toggle("active",view==="orders");
+  if(view==="orders") renderLocalOrders();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderAccount(){
+  $("email").textContent=user||"";$("email").classList.toggle("hidden",!user);
+  $("loginBtn").classList.toggle("hidden",!!user);$("logoutBtn").classList.toggle("hidden",!user);
+  $("nav-orders").classList.toggle("hidden",!user);
+}
+function openAuth(mode="login"){$("authModal").classList.remove("hidden");setAuthMode(mode);$("aEmail").focus();}
+function closeAuth(){$("authModal").classList.add("hidden");$("authErr").textContent="";}
+function setAuthMode(mode){
+  authMode=mode;$("authErr").textContent="";
+  const settings={login:["Log in","Welcome back to ShopNova.","Log in","Create an account"],signup:["Create account","Create your NOVA account to shop the collection.","Sign up","I already have an account"],confirm:["Verify your email","Enter the verification code sent to your email.","Verify email","Back to log in"]}[mode];
+  $("authTitle").textContent=settings[0];$("authSub").textContent=settings[1];$("authBtn").textContent=settings[2];$("authSwitch").textContent=settings[3];
+  $("aCode").classList.toggle("hidden",mode!=="confirm");$("resendBtn").classList.toggle("hidden",mode!=="confirm");
+  $("aPw").classList.toggle("hidden",mode==="confirm");
+  $("aPw").autocomplete=mode==="login"?"current-password":"new-password";
+}
+function switchAuth(){setAuthMode(authMode==="login"?"signup":"login");}
+async function submitAuth(){
+  const email=$("aEmail").value.trim().toLowerCase(), password=$("aPw").value;
+  $("authErr").textContent="";$("authBtn").disabled=true;
+  try{
+    if(!isConfigured()) throw new Error("Store configuration is incomplete. Run configure_frontend.py and deploy the frontend again.");
+    if(authMode==="signup"){
+      await cognito("SignUp",{ClientId:CFG.clientId,Username:email,Password:password,UserAttributes:[{Name:"email",Value:email}]});
+      pendingEmail=email;pendingPassword=password;setAuthMode("confirm");toast("Verification code sent to your email","ok");
+    }else if(authMode==="confirm"){
+      await cognito("ConfirmSignUp",{ClientId:CFG.clientId,Username:pendingEmail||email,ConfirmationCode:$("aCode").value.trim()});
+      const verifiedEmail=pendingEmail||email, verifiedPassword=pendingPassword||password;
+      await doLogin(verifiedEmail,verifiedPassword);
+    }else{await doLogin(email,password);}
+  }catch(error){
+    if((error.code||"").includes("UserNotConfirmed")){pendingEmail=email;pendingPassword=password;setAuthMode("confirm");$("authErr").textContent="Please verify your email first.";}
+    else $("authErr").textContent=error.message||"Authentication failed";
+  }finally{$("authBtn").disabled=false;}
+}
+async function doLogin(email,password){
+  const result=await cognito("InitiateAuth",{ClientId:CFG.clientId,AuthFlow:"USER_PASSWORD_AUTH",AuthParameters:{USERNAME:email,PASSWORD:password}});
+  const auth=result.AuthenticationResult||{};
+  if(!auth.IdToken) throw new Error("Cognito did not return an ID token.");
+  sessionStorage.setItem("nova_id_token",auth.IdToken);sessionStorage.setItem("nova_access_token",auth.AccessToken||"");
+  user=email;closeAuth();renderAccount();toast("Welcome to NOVA","ok");await loadCart();
+}
+function logout(expired=false){sessionStorage.removeItem("nova_id_token");sessionStorage.removeItem("nova_access_token");user=null;cart=[];renderAccount();renderCart();show("shop");if(!expired)toast("You have been logged out.");}
+
+/* Product listing and client-side search/filter */
+async function loadProducts(){
+  try{
+    if(!isConfigured()) throw new Error("Store configuration is incomplete. Run python configure_frontend.py from your project root.");
+    const data=await api("/products");products=(data.products||[]).map(normaliseProduct);
+    renderChips();renderProducts();
+  }catch(error){$("products").innerHTML=`<div class="empty" style="grid-column:1/-1">${esc(error.message)}</div>`;}
+}
+function renderChips(){
+  const categories=["",...new Set(products.map(p=>p.category))];
+  $("chips").innerHTML=categories.map(c=>`<button class="chip ${c===category?"active":""}" data-category="${esc(c)}">${c?esc(c):"All"}</button>`).join("");
+}
+function setCategory(value){category=value;renderChips();renderProducts();}
+function renderProducts(){
+  const query=$("q").value.trim().toLowerCase();
+  const visible=products.filter(p=>(!category||p.category===category)&&(!query||`${p.name} ${p.description} ${p.category}`.toLowerCase().includes(query)));
+  $("products").innerHTML=visible.length?visible.map(p=>`<article class="card"><div class="tile t-${esc(p.category)}"><span>${esc(p.emoji)}</span></div><div class="info"><div class="cat">${esc(p.category)}</div><div class="name">${esc(p.name)}</div><div class="desc">${esc(p.description)}</div><div class="row"><span class="price">${money(p.price)}</span><button class="btn" data-add="${esc(p.product_id)}">Add to cart</button></div></div></article>`).join(""):`<div class="empty" style="grid-column:1/-1">No products match your search.</div>`;
+}
+
+/* Cart uses the existing DynamoDB-backed GET/POST API. */
+async function addToCart(productId){
+  if(!user){openAuth("login");toast("Log in to add items to your cart");return;}
+  try{await api("/cart",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({productId,quantity:1})});await loadCart();const p=products.find(x=>x.product_id===productId);toast((p?.name||"Item")+" added to cart","ok");}
+  catch(error){toast(error.message,"bad");}
+}
+async function loadCart(){
+  if(!user){cart=[];renderCart();return;}
+  try{const data=await api("/cart");cart=(data.items||[]).map(item=>{const p=products.find(x=>x.product_id===item.productId)||{};return{product_id:item.productId,name:p.name||item.productId,price:Number(p.price||0),emoji:p.emoji||"📦",qty:Number(item.quantity||1)};});renderCart();}
+  catch(error){toast(error.message,"bad");}
+}
+
+function renderCart(){
+  const count = cart.reduce((sum,item)=>sum+item.qty,0);
+
+  $("badge").textContent = count;
+  $("badge").classList.toggle("hidden",!count);
+
+  const total = cart.reduce(
+    (sum,item)=>sum+item.price*item.qty,0
+  );
+
+  $("cartTotal").textContent = money(total);
+  $("checkoutBtn").disabled = !count || !user;
+
+  $("cartItems").innerHTML = cart.length
+    ? cart.map(item=>`
+      <div class="item">
+        <div class="em">${esc(item.emoji)}</div>
+
+        <div class="meta">
+          <b>${esc(item.name)}</b>
+          <span style="color:var(--muted)">
+            ${money(item.price)}
+          </span>
+
+          <div class="qty">
+            <button data-minus="${esc(item.product_id)}"
+                    aria-label="Decrease quantity">−</button>
+
+            <strong>${item.qty}</strong>
+
+            <button data-plus="${esc(item.product_id)}"
+                    aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <button
+          data-remove="${esc(item.product_id)}"
+          title="Remove product"
+          style="border:0;background:none;color:#b42318;font-size:20px;cursor:pointer">
+          🗑
+        </button>
+      </div>
+    `).join("")
+    : `<div class="empty">
+        ${user?"Your cart is empty":"Log in to view your cart"}
+       </div>`;
+}
+
+
+
+let cartBusy = false;
+
+async function updateCartQuantity(productId, change) {
+  if (cartBusy) return;
+
+  const item = cart.find(
+    i => String(i.product_id) === String(productId)
+  );
+
+  if (!item) {
+    console.error("Product not found in cart:", productId);
+    toast("Product not found in cart", "bad");
+    return;
+  }
+
+  const oldQuantity = Number(item.qty);
+  const newQuantity = oldQuantity + Number(change);
+
+  if (newQuantity < 1 || newQuantity > 20) {
+    toast("Quantity must be between 1 and 20", "bad");
+    return;
+  }
+
+  cartBusy = true;
+
+  // Update the displayed cart immediately.
+  item.qty = newQuantity;
+  renderCart();
+
+  try {
+    // PUT must be implemented by your API Gateway and Lambda.
+    await api("/cart", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        productId: String(productId),
+        quantity: newQuantity
+      })
+    });
+
+    await loadCart();
+    toast("Cart quantity updated", "ok");
+
+  } catch (error) {
+    // Restore the previous quantity if saving fails.
+    item.qty = oldQuantity;
+    renderCart();
+
+    console.error("Cart update failed:", error);
+    toast(error.message || "Unable to update cart", "bad");
+
+  } finally {
+    cartBusy = false;
+  }
+}
+
+async function removeFromCart(productId) {
+  if (cartBusy) return;
+
+  const item = cart.find(i => i.product_id === productId);
+  if (!item) return;
+
+  cartBusy = true;
+
+  try {
+    // Use the DELETE API instead of sending a negative quantity.
+    await api("/cart?productId=" + encodeURIComponent(productId), {
+      method: "DELETE"
+    });
+
+    await loadCart();
+    toast(item.name + " removed from cart", "ok");
+
+  } catch (error) {
+    toast(
+      error.message || "Could not remove product. Check your cart API.",
+      "bad"
+    );
+  } finally {
+    cartBusy = false;
+  }
+}
+function openCart(){if(!user){openAuth("login");return;}$("cartOverlay").classList.remove("hidden");$("drawer").classList.remove("hidden");loadCart();}
+function closeCart(){$("cartOverlay").classList.add("hidden");$("drawer").classList.add("hidden");}
+async function checkout(){
+  if(!user){closeCart();openAuth("login");return;}
+  if(!cart.length)return;
+  $("checkoutBtn").disabled=true;$("checkoutBtn").textContent="Placing order…";
+  try{
+    const result=await api("/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({})});
+    const order={orderId:result.orderId||"Pending",createdAt:new Date().toISOString(),items:cart.map(x=>({...x})),total:cart.reduce((s,x)=>s+x.price*x.qty,0),status:"Accepted · processing asynchronously"};
+    const history=JSON.parse(localStorage.getItem("nova_order_history")||"[]");history.unshift(order);localStorage.setItem("nova_order_history",JSON.stringify(history.slice(0,20)));
+    closeCart();toast("Order accepted! Your order ID is "+order.orderId,"ok");await loadCart();show("orders");
+  }catch(error){toast(error.message,"bad");}
+  finally{$("checkoutBtn").disabled=!cart.length;$("checkoutBtn").textContent="Checkout";}
+}
+function renderLocalOrders(){
+  const history=JSON.parse(localStorage.getItem("nova_order_history")||"[]");
+  $("orders").innerHTML=history.length?history.map(order=>`<div class="order"><div class="top"><b>Order #${esc(order.orderId)}</b><span class="status">${esc(order.status)}</span><span class="date">${new Date(order.createdAt).toLocaleString()}</span></div>${order.items.map(item=>`<div class="line"><span>${esc(item.name)} × ${item.qty}</span><span>${money(item.price*item.qty)}</span></div>`).join("")}<div class="sum"><span>Total</span><span>${money(order.total)}</span></div></div>`).join(""):`<div class="empty">No orders yet. Find something you love in the shop.</div>`;
+}
+
+/* Event handlers */
+$("authBtn").addEventListener("click",submitAuth);
+$("authSwitch").addEventListener("click",()=>{if(authMode==="confirm")setAuthMode("login");else switchAuth();});
+$("resendBtn").addEventListener("click",async()=>{try{await cognito("ResendConfirmationCode",{ClientId:CFG.clientId,Username:pendingEmail||$("aEmail").value.trim()});toast("A new verification code has been sent","ok");}catch(e){$("authErr").textContent=e.message;}});
+$("loginBtn").addEventListener("click",()=>openAuth("login"));$("logoutBtn").addEventListener("click",()=>logout());
+$("products").addEventListener("click",e=>{const button=e.target.closest("[data-add]");if(button)addToCart(button.dataset.add);});
+
+$("cartItems").addEventListener("click", e => {
+
+  const plus = e.target.closest("[data-plus]");
+  const minus = e.target.closest("[data-minus]");
+  const remove = e.target.closest("[data-remove]");
+
+  if (plus) {
+    updateCartQuantity(plus.dataset.plus, 1);
+  }
+
+  if (minus) {
+    updateCartQuantity(minus.dataset.minus, -1);
+  }
+
+  if (remove) {
+    removeFromCart(remove.dataset.remove);
+  }
+
+});
+
+$("chips").addEventListener("click",e=>{const button=e.target.closest("[data-category]");if(button)setCategory(button.dataset.category);});
+$("q").addEventListener("input",renderProducts);
+$("authModal").addEventListener("click",e=>{if(e.target.classList.contains("overlay"))closeAuth();});
+
+(async function init(){
+  const saved=sessionStorage.getItem("nova_id_token");
+  // The token is retained for the current browser tab. Cognito/API Gateway validates it on API requests.
+  user=saved?"Signed-in customer":null;renderAccount();
+  await loadProducts();
+  if(user)await loadCart();else renderCart();
+})();</script>
+</body>
+</html>
+
